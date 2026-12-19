@@ -1,6 +1,6 @@
 export const navigationItems = [
+  { id: 'journey', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'education', label: 'Education' },
-  { id: 'projects', label: 'Projects' }
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' }
 ] as const;

@@ -1,58 +1,62 @@
-import React from 'react';
-import { TimelineItem } from './TimelineItem';
-import { useInView } from 'react-intersection-observer';
-
 const experiences = [
   {
-    id: 1,
-    title: "Support Engineer",
-    company: "Integrella",
-    period: "06/2022 — 12/2024",
+    company: 'Smartodds Ltd',
+    title: 'Production Application Support Engineer',
+    period: 'Oct 2025 – Present',
     description: [
-      "Delivered expert support for client integration systems",
-      "Diagnosed and resolved complex technical issues",
-      "Managed cloud platforms including JumpCloud, Office 365, Azure, and GCP",
-      "Automated workflows and developed efficiency-improving tools",
-    ]
+      'Provide second-line production support to traders and business users, coordinating incident response with software and infrastructure teams.',
+      'Trace issues across APIs, upstream data, microservices and databases using SQL, Linux, Kubernetes, Grafana and Kibana.',
+      'Automate routine checks with Python, n8n and Power Automate. Support release checks and post-deployment validation.',
+    ],
   },
   {
-    id: 2,
-    title: "Sales and Marketing Assistant",
-    company: "Swiss Watch Buyer",
-    period: "09/2020 — 05/2022",
+    company: 'Intexx Consultancy',
+    title: 'Technical Support Engineer',
+    period: 'Jan 2025 – Aug 2025',
     description: [
-      "Generated new leads through networking and cold-calling",
-      "Created marketing content with Adobe Creative Cloud",
-      "Demonstrated products to increase sales conversions"
-    ]
-  }
+      'Gathered client requirements and built, tested and deployed a replacement construction-site reporting workflow.',
+      'Supported applications on Azure and Cloudflare and built API integrations using Python, FastAPI and webhooks.',
+    ],
+  },
+  {
+    company: 'Integrella Ltd',
+    title: 'Production Support Engineer',
+    period: 'Jun 2022 – Dec 2024',
+    description: [
+      'Provided second-line support for NHS integration platforms, tracing delayed and failed messages with REST and SOAP APIs, SQL and application logs.',
+      'Coordinated incident resolution with engineering teams, supported Azure-hosted services and built automated health checks.',
+    ],
+  },
+  {
+    company: 'Swiss Watch Buyer Ltd',
+    title: 'Sales Associate',
+    period: 'Jul 2021 – May 2022',
+    description: [
+      'Managed client enquiries and sales follow-ups, maintaining records in the CRM and coordinating handovers.',
+    ],
+  },
 ];
 
-export const Timeline = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  return (
-    <section id="journey" className="bg-gray-50 dark:bg-gray-900 py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-4">My Journey</h2>
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-16">A timeline of my professional experience</p>
-        <div className="relative" ref={ref}>
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-blue-200 dark:bg-blue-800 hidden md:block" />
-          <div className="space-y-12 md:space-y-24">
-            {experiences.map((exp, index) => (
-              <TimelineItem
-                key={exp.id}
-                {...exp}
-                index={index}
-                isVisible={inView}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+export const Timeline = () => (
+  <section id="journey" aria-labelledby="experience-title" className="bg-gray-50 py-16 dark:bg-gray-900 sm:py-20">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 id="experience-title" className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">Experience</h2>
+      <ol className="border-t border-gray-200 dark:border-gray-700">
+        {experiences.map(({ company, title, period, description }) => (
+          <li key={company} className="grid gap-3 border-b border-gray-200 py-7 dark:border-gray-700 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8">
+            <div>
+              <p className="font-semibold text-blue-700 dark:text-blue-300">{company}</p>
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{period}</p>
+            </div>
+            <div>
+              <h3 className="mb-3 text-xl font-semibold text-gray-900 dark:text-white">{title}</h3>
+              <ul className="list-disc space-y-2 pl-5 leading-relaxed text-gray-700 dark:text-gray-300">
+                {description.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);

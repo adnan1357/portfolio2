@@ -25,14 +25,18 @@ export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: '-100%' }}
           transition={{ type: 'tween' }}
-          className="fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-lg z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed left-0 right-0 top-0 z-50 bg-white shadow-lg dark:bg-gray-800"
         >
           <div className="p-4 max-w-7xl mx-auto">
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 text-gray-600 dark:text-gray-300"
+              aria-label="Close navigation"
+              className="absolute right-6 top-6 rounded-md p-2 text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-gray-300"
             >
-              <X className="w-6 h-6" />
+              <X aria-hidden="true" className="h-6 w-6" />
             </button>
             <nav className="py-8">
               <ul className="space-y-4">

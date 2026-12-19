@@ -1,37 +1,42 @@
-import React from 'react';
-import { Header } from './components/Header';
-import { Introduction } from './components/Introduction';
-import { Timeline } from './components/Timeline/Timeline';
-import { Education } from './components/Education/Education';
-import { Skills } from './components/Skills/Skills';
-import { Projects } from './components/Projects/Projects';
-import { Contact } from './components/Contact/Contact';
-import { ThemeToggle } from './components/ThemeToggle';
-import { ScrollProgress } from './components/ScrollProgress';
-import { BackToTop } from './components/BackToTop';
-import { Footer } from './components/Footer';
-import { ErrorBoundary } from './components/ErrorBoundary';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Terminal } from 'lucide-react';
+
+const experience = [
+  ['01', 'Smartodds Ltd', 'Production Application Support Engineer', 'Oct 2025 – Present', ['Provide Level 2 production support to traders and business users of business-critical applications.', 'Trace issues across application behaviour, APIs, upstream JSON, microservices, MSSQL/PostgreSQL, Linux, Kubernetes, Grafana and Kibana.', 'Support UAT, release readiness, Jenkins and Azure DevOps pipeline checks, production changes and post-deployment validation.', 'Build operational checks and alerts with Python, n8n and Power Automate, and document investigation paths for the support team.']],
+  ['02', 'Intexx Consultancy', 'Technical Support Engineer', 'Jan 2025 – Aug 2025', ['Mapped a construction-site reporting workflow, designed a replacement low-code application, tested it against the client process and deployed it.', 'Investigated Azure-hosted application faults through browser console logs, application logs and network activity.', 'Built Python automation and API workflows using FastAPI and webhooks, with hands-on work across PostgreSQL, DNS, SSL and Cloudflare.']],
+  ['03', 'Integrella Ltd', 'Production Support Engineer', 'Jun 2022 – Dec 2024', ['Owned Level 2 support for NHS integration platforms, tracing delayed and failed messages across REST and SOAP interfaces.', 'Used SQL, JSON, XML, Elastic Cloud, Azure Monitor and application logs to isolate faults in connected systems and integrations.', 'Managed Priority 1–3 incidents, coordinated restoration with clients, developers and infrastructure teams, and restored failed Linux services during outages.', 'Created support documentation, trained new engineers and automated repeatable health checks with Python and Power Automate.']],
+  ['04', 'Swiss Watch Buyer Ltd', 'Sales Associate', 'Jul 2021 – May 2022', ['Managed enquiries and relationships with high-value clients throughout the sales process.', 'Maintained accurate CRM records, coordinated internal handovers and developed a clear, client-focused communication style.']],
+];
+
+const capabilities = [
+  ['Production systems', 'Linux, Kubernetes, Docker, Service Fabric, Grafana, Kibana'],
+  ['Data and integrations', 'PostgreSQL, SQL Server, REST, SOAP, JSON, XML, webhooks'],
+  ['Delivery and automation', 'Python, n8n, Power Automate, Jenkins, Azure DevOps, UAT'],
+];
+
+const examples = [
+  ['Smartodds', 'Missing prices, restored collection.', 'When a trader reported missing live prices during a cricket fixture, I traced the API collection records, confirmed the upstream source was healthy, identified the fixture expiry rule with developers, and coordinated the corrective release.'],
+  ['Intexx Consultancy', 'A broken workflow, rebuilt.', 'I mapped a client’s construction-site reporting workflow, identified where the existing process was causing friction, designed a replacement low-code application, tested it against the client’s needs, and deployed the updated workflow.'],
+  ['Integrella', 'A failed service, brought back.', 'During a production outage, I diagnosed a failed Linux service within my production responsibilities, applied the necessary update, and verified service restoration while coordinating with the wider support team.'],
+  ['Integrella', 'A message flow, traced end to end.', 'For NHS integration incidents, I followed delayed and failed messages across REST and SOAP interfaces using SQL, JSON, XML, logs and monitoring to distinguish platform faults from problems in connected systems.'],
+];
 
 export const App = () => {
-  return (
-    <ErrorBoundary>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
-        <ScrollProgress />
-        <Header />
-        <main className="pt-24">
-          <Introduction />
-          <Skills />
-          <Timeline />
-          <Education />
-          <Projects />
-          <Contact />
-        </main>
-        <ThemeToggle />
-        <BackToTop />
-        <Footer />
-      </div>
-    </ErrorBoundary>
-  );
+  const [exampleIndex, setExampleIndex] = useState(0);
+  const [company, title, description] = examples[exampleIndex];
+
+  return <div className="site-shell">
+    <header className="site-header"><a className="brand" href="#top">AH<span>.</span></a><nav aria-label="Primary navigation"><a href="#experience">Experience</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></nav><a className="header-contact" href="mailto:hello@adnanhabib.co.uk">Let’s talk <ArrowUpRight aria-hidden="true" size={16} /></a></header>
+    <main id="top">
+      <section className="hero-section" aria-labelledby="hero-title"><div className="hero-copy"><p className="availability"><span /> Open to the right next role</p><h1 id="hero-title">I keep<br /><em>production</em><br />moving.</h1><p className="hero-summary">Production Application Support Engineer working across live trading systems, data flows and the teams that keep them reliable.</p><div className="hero-actions"><a className="button button-primary" href="#contact">Talk about a role <ArrowUpRight aria-hidden="true" size={17} /></a><a className="text-link" href="mailto:hello@adnanhabib.co.uk?subject=CV%20request">Request my CV <ArrowUpRight aria-hidden="true" size={16} /></a></div></div><div className="hero-signal" aria-label="Current role summary"><div className="signal-top"><Terminal aria-hidden="true" size={18} /><span>current_context</span></div><div className="signal-line"><span>company</span><strong>Smartodds</strong></div><div className="signal-line"><span>focus</span><strong>Trading applications</strong></div><div className="signal-line"><span>location</span><strong>London, UK</strong></div><div className="signal-rule" /><p>Investigating the point where application behaviour, source data and infrastructure meet.</p></div></section>
+      <section className="statement-section" aria-label="Profile summary"><p className="section-index">00 / PROFILE</p><p className="statement">Versatile by design. I’ve worked in startups, small teams and medium-sized environments, moving between technical investigation, client communication and practical automation.</p></section>
+      <section id="experience" className="experience-section" aria-labelledby="experience-title"><div className="section-heading"><p className="section-index">01 / EXPERIENCE</p><h2 id="experience-title">A track record<br /><span>under pressure.</span></h2></div><div className="experience-list">{experience.map(([number, company, role, period, bullets]) => <article className="experience-row" key={company}><div className="row-number">{number}</div><div className="row-main"><p className="company">{company}</p><h3>{role}</h3><ul>{bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div><time>{period}</time></article>)}</div></section>
+      <section id="capabilities" className="capabilities-section" aria-labelledby="capabilities-title"><div className="section-heading"><p className="section-index">02 / CAPABILITIES</p><h2 id="capabilities-title">Useful at the<br /><span>seams.</span></h2></div><div className="capability-list">{capabilities.map(([title, tools], index) => <article className="capability-row" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{tools}</p></article>)}</div></section>
+      <section id="education" className="education-section" aria-labelledby="education-title"><div className="section-heading"><p className="section-index">03 / EDUCATION</p><h2 id="education-title">Built alongside<br /><span>the work.</span></h2></div><div className="education-list"><article><p className="company">City St George’s, University of London</p><h3>BSc Computer Science</h3><time>Sep 2021 – Jul 2025</time><p>Completed full-time study alongside full-time employment through the Professional Pathway Scheme.</p></article><article><p className="company">Leyton Sixth Form College</p><h3>A Levels</h3><time>Sep 2019 – Jun 2021</time><p>Mathematics, Computer Science and Physics.</p></article></div></section>
+      <section className="proof-section" aria-label="Selected work"><div><p className="section-index">04 / SELECTED WORK</p><h2>{title}</h2></div><div className="proof-copy"><p>{description}</p><p className="proof-note">{company} · verified example from professional experience</p><div className="proof-controls"><button type="button" aria-label="Previous example" onClick={() => setExampleIndex((exampleIndex - 1 + examples.length) % examples.length)}><ArrowLeft aria-hidden="true" size={16} /></button><span>{String(exampleIndex + 1).padStart(2, '0')} / {String(examples.length).padStart(2, '0')}</span><button type="button" aria-label="Next example" onClick={() => setExampleIndex((exampleIndex + 1) % examples.length)}><ArrowRight aria-hidden="true" size={16} /></button></div></div></section>
+      <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="contact-intro"><p className="section-index">05 / CONTACT</p><h2 id="contact-title">Have a role<br />in mind?</h2><p>Tell me what you’re building, supporting or improving.</p><div className="contact-links"><a href="mailto:hello@adnanhabib.co.uk"><Mail aria-hidden="true" size={17} /> hello@adnanhabib.co.uk</a><a href="mailto:hello@adnanhabib.co.uk?subject=CV%20request"><Terminal aria-hidden="true" size={17} /> Request my CV <ArrowUpRight aria-hidden="true" size={14} /></a><a href="https://www.linkedin.com/in/adnanhabib03" target="_blank" rel="noreferrer"><Linkedin aria-hidden="true" size={17} /> LinkedIn <ArrowUpRight aria-hidden="true" size={14} /></a><a href="https://github.com/adnan1357" target="_blank" rel="noreferrer"><Github aria-hidden="true" size={17} /> GitHub <ArrowUpRight aria-hidden="true" size={14} /></a></div></div></section>
+    </main><footer><span>Adnan Habib</span><span>Production support · London · 2026</span></footer>
+  </div>;
 };
 
 export default App;

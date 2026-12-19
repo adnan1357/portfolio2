@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
 
@@ -25,6 +25,7 @@ export const ContactForm = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const firstErrorRef = useRef<HTMLInputElement>(null);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -44,6 +45,7 @@ export const ContactForm = () => {
     }
     
     setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) firstErrorRef.current?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -90,12 +92,16 @@ export const ContactForm = () => {
           id="name"
           name="name"
           value={formData.name}
+          ref={firstErrorRef}
+          autoComplete="name"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? 'name-error' : undefined}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           className={`w-full px-4 py-2 rounded-lg border ${
             errors.name ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
           } focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white`}
         />
-        {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
+        {errors.name && <p id="name-error" className="mt-1 text-sm text-red-500">{errors.name}</p>}
       </div>
 
       <div>
@@ -107,12 +113,16 @@ export const ContactForm = () => {
           id="email"
           name="email"
           value={formData.email}
+          autoComplete="email"
+          spellCheck={false}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? 'email-error' : undefined}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           className={`w-full px-4 py-2 rounded-lg border ${
             errors.email ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
           } focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white`}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
+        {errors.email && <p id="email-error" className="mt-1 text-sm text-red-500">{errors.email}</p>}
       </div>
 
       <div>
@@ -124,12 +134,14 @@ export const ContactForm = () => {
           name="message"
           rows={4}
           value={formData.message}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'message-error' : undefined}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           className={`w-full px-4 py-2 rounded-lg border ${
             errors.message ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
           } focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white`}
         />
-        {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message}</p>}
+        {errors.message && <p id="message-error" className="mt-1 text-sm text-red-500">{errors.message}</p>}
       </div>
 
       <div className="flex items-center">
@@ -155,15 +167,15 @@ export const ContactForm = () => {
           isSubmitting ? 'bg-gray-400' : 'bg-blue-600 hover:bg-blue-700'
         } transition-colors`}
       >
-        <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+        <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
         {!isSubmitting && <Send className="w-4 h-4" />}
       </motion.button>
 
       {submitStatus === 'success' && (
-        <p className="text-green-500 text-center">Message sent successfully!</p>
+        <p role="status" aria-live="polite" className="text-center text-green-500">Message sent successfully!</p>
       )}
       {submitStatus === 'error' && (
-        <p className="text-red-500 text-center">Failed to send message. Please try again.</p>
+        <p role="alert" aria-live="polite" className="text-center text-red-500">Message could not be sent. Please try again.</p>
       )}
     </form>
   );

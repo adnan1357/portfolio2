@@ -9,25 +9,28 @@ export const Footer = () => {
           <div className="flex space-x-6 mb-8">
             <a
               href="https://github.com/adnan1357"
+              aria-label="Adnan Habib on GitHub"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              <Github className="w-6 h-6" />
+              <Github aria-hidden="true" className="w-6 h-6" />
             </a>
             <a
               href="https://linkedin.com/in/adnanhabib03"
+              aria-label="Adnan Habib on LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              <Linkedin className="w-6 h-6" />
+              <Linkedin aria-hidden="true" className="w-6 h-6" />
             </a>
             <a
               href="mailto:hello@adnanhabib.co.uk"
+              aria-label="Email Adnan Habib"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              <Mail className="w-6 h-6" />
+              <Mail aria-hidden="true" className="w-6 h-6" />
             </a>
           </div>
           <div className="text-center">

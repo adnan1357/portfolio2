@@ -1,20 +1,17 @@
 import React from 'react';
 import { navigationItems } from './NavigationItems';
-import { useNavigation } from './useNavigation';
 
 export const DesktopMenu = () => {
-  const { scrollToSection } = useNavigation();
-
   return (
     <nav className="hidden md:flex space-x-8">
       {navigationItems.map((item) => (
-        <button
+        <a
+          href={`#${item.id}`}
           key={item.id}
-          onClick={() => scrollToSection(item.id)}
-          className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+          className="rounded-md px-2 py-1 text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-gray-300 dark:hover:text-white"
         >
           {item.label}
-        </button>
+        </a>
       ))}
     </nav>
   );

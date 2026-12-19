@@ -1,70 +1,21 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { SkillCard } from './SkillCard';
-import { ClientProjects } from './ClientProjects';
-
 const skills = [
-  {
-    category: "Languages",
-    items: [
-      { name: "JavaScript" },
-      { name: "Python" },
-      { name: "Java" },
-      { name: "SQL" }
-    ]
-  },
-  {
-    category: "Cloud & DevOps",
-    items: [
-      { name: "Azure" },
-      { name: "AWS" },
-      { name: "Docker" },
-      { name: "CI/CD" }
-    ]
-  },
-  {
-    category: "Tools & Frameworks",
-    items: [
-      { name: "React" },
-      { name: "Node.js" },
-      { name: "Git" },
-      { name: "REST APIs" }
-    ]
-  }
+  { category: 'Production support', tools: 'Linux, Kubernetes, Docker, Service Fabric, Grafana, Kibana' },
+  { category: 'Data and integrations', tools: 'PostgreSQL, Microsoft SQL Server, REST and SOAP APIs, webhooks' },
+  { category: 'Automation and releases', tools: 'Python, n8n, Power Automate, Jenkins, Azure DevOps' },
 ];
 
-export const Skills = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  return (
-    <section className="py-20 bg-gray-50 dark:bg-gray-900" id="skills">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-16 text-gray-900 dark:text-white">
-          Skills & Expertise
-        </h2>
-        
-        <div 
-          ref={ref} 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {skills.map((category, index) => (
-            <motion.div
-              key={category.category}
-              initial={{ opacity: 0, y: 50 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-            >
-              <SkillCard category={category} />
-            </motion.div>
-          ))}
-        </div>
-
-        <ClientProjects />
-      </div>
-    </section>
-  );
-};
+export const Skills = () => (
+  <section id="skills" aria-labelledby="skills-title" className="bg-white py-16 dark:bg-gray-800">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 id="skills-title" className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">Technical skills</h2>
+      <dl className="grid gap-6 md:grid-cols-3">
+        {skills.map(({ category, tools }) => (
+          <div key={category} className="border-t-2 border-blue-200 pt-4 dark:border-blue-600">
+            <dt className="font-semibold text-gray-900 dark:text-white">{category}</dt>
+            <dd className="mt-2 leading-relaxed text-gray-700 dark:text-gray-300">{tools}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);

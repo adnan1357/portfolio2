@@ -1,15 +1,7 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Mail, FileText, MapPin } from 'lucide-react';
 import { ContactForm } from './ContactForm';
 
 export const Contact = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
   return (
     <section id="contact" className="py-20 bg-white dark:bg-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,16 +14,8 @@ export const Contact = () => {
           </p>
         </div>
 
-        <div
-          ref={ref}
-          className="grid md:grid-cols-2 gap-12 items-start"
-        >
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="space-y-8"
-          >
+        <div className="grid items-start gap-12 md:grid-cols-2">
+          <div className="space-y-8">
             <div className="flex items-start space-x-4">
               <div className="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-full">
                 <Mail className="w-6 h-6 text-blue-600 dark:text-blue-400" />
@@ -76,16 +60,11 @@ export const Contact = () => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="bg-gray-50 dark:bg-gray-900 p-8 rounded-lg shadow-lg"
-          >
+          <div className="rounded-lg bg-gray-50 p-5 shadow-lg dark:bg-gray-900 sm:p-8">
             <ContactForm />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
